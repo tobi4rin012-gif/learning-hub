@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>My Learning Library</h1>
+    <p>Your personal space to save knowledge</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#add">Add Learning</a>
+    <a href="#library">My Library</a>
+</nav>
+
+<main>
+
+    <section class="welcome" id="home">
+        <h2>Welcome Back!</h2>
+        <p>Learn. Save. Revise. Grow.</p>
+        <h3 id="totalCount">0 Learnings Saved</h3>
+    </section>
+
+    <section class="add-section" id="add">
+        <h2>Add Your Learning</h2>
+
+        <form id="learningForm">
+
+            <label>Learning Title</label>
+            <input type="text" id="title"
+                placeholder="Example: Python Functions" required>
+
+            <label>Category</label>
+            <select id="category">
+                <option>Python</option>
+                <option>Machine Learning</option>
+                <option>Artificial Intelligence</option>
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JavaScript</option>
+                <option>SQL</option>
+                <option>Other</option>
+            </select>
+
+            <label>What did you learn?</label>
+            <textarea id="content"
+                placeholder="Write your learning content here..."
+                rows="10" required></textarea>
+
+            <label>Attach PDF, PPT, or Photos</label>
+            <input type="file" id="files"
+                accept=".pdf,.ppt,.pptx,.png,.jpg,.jpeg,.webp"
+                multiple>
+
+            <button type="submit">Save My Learning</button>
+
+        </form>
+    </section>
+
+    <section class="library" id="library">
+
+        <h2>My Saved Learnings</h2>
+
+        <input type="text" id="search"
+            placeholder="Search your learning...">
+
+        <div id="learningList" class="learning-list">
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>My Learning Library | Keep Learning Every Day</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
