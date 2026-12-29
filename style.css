@@ -1,218 +1,116 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+const form = document.getElementById("learningForm");
+const titleInput = document.getElementById("title");
+const categoryInput = document.getElementById("category");
+const contentInput = document.getElementById("content");
+const learningList = document.getElementById("learningList");
+const totalCount = document.getElementById("totalCount");
+const searchInput = document.getElementById("search");
 
-html {
-    scroll-behavior: smooth;
-}
+let learnings = JSON.parse(
+    localStorage.getItem("myLearnings") || "[]"
+);
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f5f9;
-    color: #202c45;
-}
-
-/* Header */
-
-header {
-    background: #202c45;
-    color: white;
-    text-align: center;
-    padding: 35px;
-}
-
-header h1 {
-    margin-bottom: 10px;
-}
-
-/* Navigation */
-
-nav {
-    background: #111827;
-    padding: 17px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 15px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #60a5fa;
-}
-
-/* Main */
-
-main {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
-}
-
-/* Welcome */
-
-.welcome {
-    background: white;
-    margin: 30px 0;
-    padding: 35px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.welcome h2 {
-    margin-bottom: 12px;
-}
-
-.welcome h3 {
-    margin-top: 20px;
-    color: #2563eb;
-}
-
-/* Add learning */
-
-.add-section {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 35px;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.add-section h2 {
-    margin-bottom: 25px;
-}
-
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-label {
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-input, textarea, select {
-    padding: 13px;
-    border: 1px solid #ccd2df;
-    border-radius: 6px;
-    font-size: 15px;
-    width: 100%;
-    font-family: inherit;
-}
-
-textarea {
-    resize: vertical;
-}
-
-button {
-    background: #2563eb;
-    color: white;
-    padding: 14px;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-button:hover {
-    background: #1d4ed8;
-}
-
-/* Library */
-
-.library {
-    margin-bottom: 50px;
-}
-
-.library h2 {
-    margin-bottom: 20px;
-}
-
-#search {
-    margin-bottom: 25px;
-}
-
-/* Learning cards */
-
-.learning-list {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(250px, 1fr)
+function saveToStorage() {
+    localStorage.setItem(
+        "myLearnings",
+        JSON.stringify(learnings)
     );
-    gap: 20px;
 }
 
-.learning-card {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    border-left: 5px solid #2563eb;
-    box-shadow: 0 3px 12px #00000010;
-    overflow-wrap: anywhere;
-}
+function displayLearnings(items = learnings) {
 
-.learning-card h3 {
-    margin-bottom: 12px;
-}
+    learningList.innerHTML = "";
 
-.learning-card .category {
-    color: #2563eb;
-    font-weight: bold;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
+    totalCount.textContent =
+        learnings.length + " Learnings Saved";
 
-.learning-card p {
-    line-height: 1.6;
-    white-space: pre-wrap;
-}
-
-.learning-card a {
-    display: block;
-    margin-top: 12px;
-    color: #2563eb;
-    overflow-wrap: anywhere;
-}
-
-.delete-btn {
-    background: #dc2626;
-    width: 100%;
-}
-
-.delete-btn:hover {
-    background: #b91c1c;
-}
-
-/* Footer */
-
-footer {
-    background: #202c45;
-    color: white;
-    text-align: center;
-    padding: 22px;
-}
-
-@media (max-width: 600px) {
-    nav a {
-        margin: 7px;
-        font-size: 14px;
+    if (items.length === 0) {
+        learningList.textContent = "No learnings found.";
+        return;
     }
 
-    main {
-        width: 94%;
+    items.forEach((learning) => {
+
+        const card = document.createElement("div");
+        card.className = "post";
+
+        const heading = document.createElement("h3");
+        heading.textContent = learning.title;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + learning.category;
+
+        const description = document.createElement("p");
+        description.textContent = learning.content;
+
+        const date = document.createElement("small");
+        date.textContent = learning.date;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete Learning";
+
+        deleteButton.addEventListener("click", () => {
+            learnings = learnings.filter(
+                item => item.id !== learning.id
+            );
+
+            saveToStorage();
+            displayLearnings();
+        });
+
+        card.appendChild(heading);
+        card.appendChild(category);
+        card.appendChild(description);
+        card.appendChild(date);
+        card.appendChild(deleteButton);
+
+        learningList.appendChild(card);
+    });
+}
+
+// Save new learning
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const newLearning = {
+        id: Date.now(),
+        title: titleInput.value.trim(),
+        category: categoryInput.value,
+        content: contentInput.value.trim(),
+        date: new Date().toLocaleDateString()
+    };
+
+    if (!newLearning.title || !newLearning.content) {
+        alert("Please enter all required details.");
+        return;
     }
 
-    .add-section {
-        padding: 20px;
-    }
-}
+    learnings.push(newLearning);
+
+    saveToStorage();
+
+    displayLearnings();
+
+    form.reset();
+
+    alert("Your learning has been saved successfully!");
+});
+
+// Search learnings
+searchInput.addEventListener("input", function() {
+
+    const searchText = searchInput.value.toLowerCase();
+
+    const filteredLearnings = learnings.filter(item =>
+        item.title.toLowerCase().includes(searchText) ||
+        item.category.toLowerCase().includes(searchText) ||
+        item.content.toLowerCase().includes(searchText)
+    );
+
+    displayLearnings(filteredLearnings);
+});
+
+// Show saved learnings when website opens
+displayLearnings();
