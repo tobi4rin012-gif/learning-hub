@@ -1,116 +1,123 @@
+/* Mobile responsive design */
 
-const form = document.getElementById("learningForm");
-const titleInput = document.getElementById("title");
-const categoryInput = document.getElementById("category");
-const contentInput = document.getElementById("content");
-const learningList = document.getElementById("learningList");
-const totalCount = document.getElementById("totalCount");
-const searchInput = document.getElementById("search");
-
-let learnings = JSON.parse(
-    localStorage.getItem("myLearnings") || "[]"
-);
-
-function saveToStorage() {
-    localStorage.setItem(
-        "myLearnings",
-        JSON.stringify(learnings)
-    );
+* {
+    box-sizing: border-box;
 }
 
-function displayLearnings(items = learnings) {
-
-    learningList.innerHTML = "";
-
-    totalCount.textContent =
-        learnings.length + " Learnings Saved";
-
-    if (items.length === 0) {
-        learningList.textContent = "No learnings found.";
-        return;
-    }
-
-    items.forEach((learning) => {
-
-        const card = document.createElement("div");
-        card.className = "post";
-
-        const heading = document.createElement("h3");
-        heading.textContent = learning.title;
-
-        const category = document.createElement("p");
-        category.textContent = "Category: " + learning.category;
-
-        const description = document.createElement("p");
-        description.textContent = learning.content;
-
-        const date = document.createElement("small");
-        date.textContent = learning.date;
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete Learning";
-
-        deleteButton.addEventListener("click", () => {
-            learnings = learnings.filter(
-                item => item.id !== learning.id
-            );
-
-            saveToStorage();
-            displayLearnings();
-        });
-
-        card.appendChild(heading);
-        card.appendChild(category);
-        card.appendChild(description);
-        card.appendChild(date);
-        card.appendChild(deleteButton);
-
-        learningList.appendChild(card);
-    });
+html {
+    scroll-behavior: smooth;
 }
 
-// Save new learning
-form.addEventListener("submit", function(event) {
+body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
 
-    event.preventDefault();
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
 
-    const newLearning = {
-        id: Date.now(),
-        title: titleInput.value.trim(),
-        category: categoryInput.value,
-        content: contentInput.value.trim(),
-        date: new Date().toLocaleDateString()
-    };
+header h1 {
+    font-size: clamp(25px, 6vw, 40px);
+}
 
-    if (!newLearning.title || !newLearning.content) {
-        alert("Please enter all required details.");
-        return;
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 10px;
+}
+
+nav a {
+    margin: 0;
+    font-size: 15px;
+}
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 15px;
+}
+
+section {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.welcome,
+.add-section,
+.library {
+    padding: 20px;
+    border-radius: 12px;
+}
+
+#learningForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#learningForm input,
+#learningForm select,
+#learningForm textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+#learningForm textarea {
+    resize: vertical;
+}
+
+#learningForm button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+#search {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.learning-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 250px), 1fr)
+    );
+    gap: 15px;
+}
+
+.learning-list .post {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
     }
 
-    learnings.push(newLearning);
+    section h2 {
+        font-size: 23px;
+    }
 
-    saveToStorage();
+    main {
+        padding: 12px;
+    }
 
-    displayLearnings();
-
-    form.reset();
-
-    alert("Your learning has been saved successfully!");
-});
-
-// Search learnings
-searchInput.addEventListener("input", function() {
-
-    const searchText = searchInput.value.toLowerCase();
-
-    const filteredLearnings = learnings.filter(item =>
-        item.title.toLowerCase().includes(searchText) ||
-        item.category.toLowerCase().includes(searchText) ||
-        item.content.toLowerCase().includes(searchText)
-    );
-
-    displayLearnings(filteredLearnings);
-});
-
-// Show saved learnings when website opens
-displayLearnings();
+    .welcome,
+    .add-section,
+    .library {
+        padding: 15px;
+    }
+}
